@@ -84,6 +84,8 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" \
 Fora de Development, use a variável de ambiente `ConnectionStrings__DefaultConnection`.
 Se nenhuma das duas estiver configurada, a aplicação não sobe e informa como configurar.
 
+Detalhes sobre como consultar, editar e remover o segredo estão em [Gerenciando o User Secrets](#gerenciando-o-user-secrets).
+
 ### 3. Aplicar as migrations
 
 ```bash
@@ -106,6 +108,58 @@ dotnet run --project src/LunchDeliveryManagement.Api --launch-profile http
 
 > O Scalar e o documento OpenAPI só ficam disponíveis no ambiente **Development**.
 > O perfil `https` também expõe a API em https://localhost:7101.
+
+## Gerenciando o User Secrets
+
+O User Secrets guarda configurações sensíveis **fora da pasta do projeto**, num arquivo por usuário que nunca entra no Git:
+
+```
+~/.microsoft/usersecrets/40e555fe-4279-423d-955c-7ba8a2f7afbe/secrets.json
+```
+
+O identificador `40e555fe-...` vem do `UserSecretsId` do `.csproj`, que é versionado. O conteúdo do `secrets.json` não é.
+
+### Primeira configuração (depois de clonar o projeto)
+
+Não é preciso rodar `dotnet user-secrets init`: o projeto já está configurado. Basta criar o valor, com os dados do PostgreSQL da sua máquina:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" \
+  "Host=localhost;Port=5432;Database=dev;Username=postgres;Password=<sua-senha>" \
+  --project src/LunchDeliveryManagement.Api
+```
+
+O comando cria o `secrets.json` se ele ainda não existir.
+
+### Comandos úteis
+
+```bash
+# Ver o que está configurado
+dotnet user-secrets list --project src/LunchDeliveryManagement.Api
+
+# Criar ou alterar um valor
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<valor>" --project src/LunchDeliveryManagement.Api
+
+# Remover um valor
+dotnet user-secrets remove "ConnectionStrings:DefaultConnection" --project src/LunchDeliveryManagement.Api
+
+# Apagar todos os segredos do projeto
+dotnet user-secrets clear --project src/LunchDeliveryManagement.Api
+```
+
+- **Formato da chave:** os níveis do JSON são separados por `:`. `ConnectionStrings:DefaultConnection` equivale a `{ "ConnectionStrings": { "DefaultConnection": "..." } }`.
+- **Aspas:** coloque o valor entre aspas, porque a connection string tem `;`.
+- **`--project`:** pode ser omitido se o comando for executado dentro de `src/LunchDeliveryManagement.Api`.
+
+### Editando o arquivo diretamente
+
+O `secrets.json` também pode ser editado à mão, no mesmo formato do `appsettings.json`. No Visual Studio, clique com o botão direito no projeto e escolha **Manage User Secrets** para abrir o arquivo.
+
+### Observações
+
+- **Reinicie a aplicação depois de alterar um segredo.** A connection string é lida uma única vez, na inicialização.
+- **O User Secrets só é lido no ambiente Development.** Os perfis do `launchSettings.json` já usam esse ambiente. Nos demais, use a variável de ambiente `ConnectionStrings__DefaultConnection`.
+- **É um recurso só para desenvolvimento.** O arquivo não é criptografado, apenas fica fora do repositório. Em produção, use variáveis de ambiente ou um cofre de segredos, como Azure Key Vault ou AWS Secrets Manager.
 
 ## Endpoints
 
