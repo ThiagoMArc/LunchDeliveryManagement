@@ -1,0 +1,48 @@
+@LunchDeliveryManagement.Api_HostAddress = http://localhost:5221
+
+### Create subscription
+POST {{LunchDeliveryManagement.Api_HostAddress}}/subscriptions
+Content-Type: application/json
+
+{
+  "name": "Plano Mensal",
+  "description": "20 almoços por mês"
+}
+
+### List subscriptions (paged, optional name filter)
+GET {{LunchDeliveryManagement.Api_HostAddress}}/subscriptions?pageNumber=1&pageSize=20&name=Plano
+Accept: application/json
+
+### Get subscription by id
+GET {{LunchDeliveryManagement.Api_HostAddress}}/subscriptions/1
+Accept: application/json
+
+### Add delivery to subscription (current UTC time)
+POST {{LunchDeliveryManagement.Api_HostAddress}}/subscriptions/1/deliveries
+
+###
+
+### Add delivery to subscription with a specific date
+POST {{LunchDeliveryManagement.Api_HostAddress}}/subscriptions/1/deliveries
+Content-Type: application/json
+
+{
+  "createdAt": "2026-11-12T12:30:00-03:00"
+}
+
+###
+
+### Delete subscription
+DELETE {{LunchDeliveryManagement.Api_HostAddress}}/subscriptions/1
+
+###
+
+### Add delivery with a future date (expected 400)
+POST {{LunchDeliveryManagement.Api_HostAddress}}/subscriptions/1/deliveries
+Content-Type: application/json
+
+{
+  "createdAt": "2099-01-01T12:00:00Z"
+}
+
+###
