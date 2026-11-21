@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/LunchDeliveryManagement.Api/LunchDeliveryManagement.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LunchDeliveryManagement.Api.UnitTests/LunchDeliveryManagement.Api.UnitTests.csproj" />
+  </Folder>
 </Solution>

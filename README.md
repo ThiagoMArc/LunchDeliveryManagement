@@ -42,6 +42,8 @@ src/LunchDeliveryManagement.Api/
 ├── Common/Pagination/          # PagedResult<T>
 ├── Migrations/                 # Migrations do EF Core
 └── LunchDeliveryManagement.Api.http   # Requisições de exemplo
+tests/LunchDeliveryManagement.Api.UnitTests/
+└── Services/                   # Testes unitários do SubscriptionService (um arquivo por método)
 ```
 
 ### Responsabilidade de cada camada
@@ -176,6 +178,15 @@ Detalhes:
 - **Paginação:** `pageNumber` começa em 1; `pageSize` tem padrão 20 e máximo 100.
 - **Datas:** envie no formato ISO 8601 **com fuso** (`-03:00` ou `Z`). As datas são armazenadas em UTC.
 - **Exemplos:** o arquivo [`LunchDeliveryManagement.Api.http`](src/LunchDeliveryManagement.Api/LunchDeliveryManagement.Api.http) tem requisições prontas para o VS Code (extensão REST Client) ou para o Visual Studio/Rider.
+
+## Testes
+
+Os testes unitários ficam em `tests/LunchDeliveryManagement.Api.UnitTests` e usam **xUnit** + **NSubstitute**.
+Eles cobrem as regras do `SubscriptionService` com o repositório simulado (mock), então **não precisam de banco de dados**.
+
+```bash
+dotnet test
+```
 
 ## Migrations
 
