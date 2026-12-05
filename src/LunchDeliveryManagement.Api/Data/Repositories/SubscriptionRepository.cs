@@ -87,7 +87,7 @@ public class SubscriptionRepository : ISubscriptionRepository
         var items = await query
             .Include(s => s.Deliveries.OrderBy(d => d.CreatedAt))
             .AsSplitQuery()
-            .OrderBy(s => s.Id)
+            .OrderByDescending(s => s.Id)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
