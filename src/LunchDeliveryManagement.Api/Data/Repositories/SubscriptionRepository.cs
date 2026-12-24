@@ -35,7 +35,7 @@ public class SubscriptionRepository : ISubscriptionRepository
 
     public async Task<Subscription?> GetByIdAsync(long id, CancellationToken cancellationToken = default) =>
         await _context.Subscriptions
-            .Include(s => s.Deliveries.OrderBy(d => d.CreatedAt))
+            .Include(s => s.Deliveries.OrderByDescending(d => d.CreatedAt))
             .FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
 
     public Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default) =>
